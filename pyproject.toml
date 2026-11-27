@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sqlite-backup"
+version = "0.1.0"
+description = "Back up a SQLite database while the app keeps running: online backup API, integrity check, rotation."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "ulliiiiiiiii" }]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+sqlite-backup = "sqlite_backup:main"
+
+[project.urls]
+Homepage = "https://github.com/ulliiiiiiiii/sqlite-backup"
+
+[tool.setuptools]
+py-modules = ["sqlite_backup"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
